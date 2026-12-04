@@ -11,11 +11,13 @@
 
 Paper 26.3 build 273 STABLE; Java 25 đã có trên host. Manifest pin SHA-256 và kích thước jar. Source chính thức: https://fill.papermc.io/v3/projects/paper/versions/26.3/builds .
 
-User owner chấp nhận EULA https://www.minecraft.net/en-us/eula ngày 2026-12-04. Server mở TCP `192.168.1.245:25565`, tối đa 6 người, Survival/Normal. Tài khoản Minecraft hợp lệ bắt buộc; whitelist hiện tắt theo yêu cầu. Không cấu hình chuyển tiếp cổng router, RCON hoặc management port.
+User owner chấp nhận EULA https://www.minecraft.net/en-us/eula ngày 2026-12-04. Server mở TCP `192.168.1.245:25565`, tối đa 6 người, Survival/Normal. Tài khoản Minecraft hợp lệ bắt buộc; whitelist đã bật ngày 2026-12-04, hiện có `Littlecuong`. Dùng console `whitelist add <tên>` rồi `whitelist list` để thêm và kiểm tra; `whitelist on` áp dụng ngay và lưu `white-list=true`, không cần restart. Không cấu hình chuyển tiếp cổng router, RCON hoặc management port.
 
 Service chạy bằng user `vhbmc`, heap `-Xms2G -Xmx4G`, view 8/simulation 6. systemd tự chạy sau boot và restart-on-failure sau 15 giây; dừng thủ công không tự bật lại. ExecStop khóa cùng backup, gửi lệnh stop và chờ JVM thoát để lưu world; fallback SIGINT, tổng timeout systemd 600 giây. Console quản trị qua FIFO quyền 0600 trong `/run/vhbchieu-minecraft`, không mở port quản trị.
 
 IP hiện do DHCP cấp; cần đặt DHCP reservation trên router sau này. Nếu IP đổi, sửa cả cấu hình thực tế và mẫu rồi restart. Setup mask các target sleep/suspend/hibernate/hybrid-sleep để host không ngủ khi phục vụ. Có thể hoàn tác bằng `sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target`. Đừng ngắt điện để tắt Minecraft.
+
+Đồng hồ Overworld được đặt hệ số `0.6`, chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây. Thiết lập nằm trong dữ liệu world, được sao lưu cùng world; xem [đặc tả chu kỳ ngày và đêm](day-night-cycle.md).
 
 ## Backup
 

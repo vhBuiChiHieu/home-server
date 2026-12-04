@@ -2,6 +2,8 @@
 
 Minecraft Java Edition **26.3**, Paper build **273** stable, Survival/Normal, tối đa **6 người**.
 
+Chu kỳ đủ ngày và đêm khoảng **33 phút 20 giây**, đồng hồ Overworld chạy ở hệ số `0.6`; tốc độ mô phỏng giữ nguyên. Xem [thiết lập thời gian](docs/core/day-night-cycle.md).
+
 ## Vào chơi trong LAN
 
 1. Máy chơi kết nối cùng mạng nhà (không dùng guest Wi-Fi có client isolation).
@@ -9,7 +11,7 @@ Minecraft Java Edition **26.3**, Paper build **273** stable, Survival/Normal, t�
 3. Multiplayer → Add Server: tên `VHBchieu Server`, địa chỉ `192.168.1.245:25565`.
 4. Chọn Join Server. Không cần modpack. Server dedicated có thể không tự hiện ở danh sách LAN; dùng Add Server hoặc Direct Connection.
 
-Whitelist đang tắt theo yêu cầu owner. Chưa mở cổng Internet. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
+Whitelist đã bật, hiện có `Littlecuong`. Thêm tên nhân vật của bạn bè bằng console trước khi họ vào chơi. Chưa mở cổng Internet. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
 
 ## Quản lý từ Windows
 
