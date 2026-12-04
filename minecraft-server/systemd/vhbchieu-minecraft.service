@@ -1,0 +1,31 @@
+[Unit]
+Description=VHBchieu Server - Paper Minecraft Java
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=vhbmc
+Group=vhbmc
+WorkingDirectory=/srv/minecraft-server/runtime
+RuntimeDirectory=vhbchieu-minecraft
+RuntimeDirectoryMode=0700
+ExecStart=/bin/bash /srv/minecraft-server/scripts/start.sh
+ExecStop=/usr/bin/python3 /srv/minecraft-server/scripts/stop.py $MAINPID
+KillSignal=SIGINT
+TimeoutStopSec=600
+SuccessExitStatus=130 143
+Restart=on-failure
+RestartSec=15
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/minecraft-server/runtime /run/vhbchieu-minecraft
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

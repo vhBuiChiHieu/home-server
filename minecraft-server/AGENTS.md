@@ -1,0 +1,17 @@
+# VHBchieu Server
+
+Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft Java sinh tồn riêng cho 3–6 người, hiện chỉ chơi LAN.
+
+- Đọc [đặc tả vận hành và backup](docs/core/runtime-and-backup.md) trước khi sửa flow khởi động, lưu world, backup hoặc restore. Đồng bộ tài liệu khi thay đổi cốt lõi.
+- Bản quản lý Windows: `C:\Users\Admin\Desktop\home-server\minecraft-server`. Mọi script, cấu hình mẫu, tài liệu và bằng chứng kiểm tra của dự án đặt trong thư mục này.
+- Bản triển khai Ubuntu: `/srv/minecraft-server`, runtime trên SSD tại `runtime/`; HDD backup tại `/mnt/data/minecraft-server/backups`. Unit systemd được cài tại `/etc/systemd/system` từ bản gốc trong `systemd/`.
+- SSH theo skill home-server: `vhbchieu@192.168.1.245`, BatchMode, StrictHostKeyChecking=yes, HostKeyAlias=192.168.1.246; dùng `sudo -n`. Không đọc private key.
+- User dịch vụ `vhbmc` không có shell đăng nhập/sudo; code và unit do root sở hữu, chỉ runtime và backup được ghi bởi dịch vụ.
+- Paper được pin trong `paper-release.json`, chỉ lấy nguồn chính thức và xác minh SHA-256. Không tự cập nhật, không tự đổi phiên bản world.
+- Owner đã chấp nhận Minecraft EULA ngày 2026-12-04 trong chat. Giữ `online-mode=true`. Whitelist tắt theo yêu cầu owner; chỉ bật khi có danh sách tên nhân vật.
+- Cấu hình ban đầu: tối đa 6 người, heap 2–4 GiB, view distance 8, simulation distance 6, Survival/Normal. Không cài modpack hoặc plugin nếu chưa được yêu cầu.
+- Không mở cổng router, RCON, quản lý web hay public Internet khi chưa được yêu cầu. Server bind IP LAN hiện tại; nếu DHCP đổi IP phải đồng bộ `runtime/server.properties` và cấu hình mẫu.
+- Backup mỗi đầu giờ, giữ 7 ngày. Xác nhận đúng UUID HDD, save-off + save-all flush, rsync staging sang HDD, luôn save-on rồi mới nén/kiểm tra/hash/đổi tên atomic. Không xóa bản cũ trước khi có bản mới thành công.
+- Không sửa world đang chạy, không xóa/reset world, không restore đè dữ liệu hay nâng/hạ phiên bản khi chưa được yêu cầu. Restore thử phải dùng thư mục tách biệt và cổng loopback khác.
+- Kiểm tra phù hợp sau thay đổi: syntax/unit verify, startup log `Done`, Minecraft status/ping từ LAN, dừng/khởi động sạch, backup chạy thật và xác minh archive. Không kết luận đã thử 6 người nếu chưa có phiên chơi thực.
+- Tận dụng CodeGraph trước khi đọc/locate code nếu repo đã được index. Context7 cho API/CLI/library docs; không tự index dự án.

@@ -1,0 +1,23 @@
+[Unit]
+Description=Hourly HDD backup of VHBchieu Server
+RequiresMountsFor=/mnt/data
+After=vhbchieu-minecraft.service
+
+[Service]
+Type=oneshot
+User=vhbmc
+Group=vhbmc
+ExecStart=/usr/bin/python3 /srv/minecraft-server/scripts/backup.py
+ExecStopPost=/usr/bin/python3 /srv/minecraft-server/scripts/ensure-save-on.py
+TimeoutStartSec=20min
+TimeoutStopSec=120
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/mnt/data/minecraft-server /srv/minecraft-server/.backup.lock
+ReadWritePaths=-/run/vhbchieu-minecraft

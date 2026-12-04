@@ -1,0 +1,2 @@
+# Keep Linux scripts and service files usable after checkout on Windows.
+* text=auto eol=lf

@@ -1,0 +1,5 @@
+__pycache__/
+runtime/
+*.jar
+*.tar.gz
+*.partial
