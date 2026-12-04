@@ -19,6 +19,8 @@ IP hiện do DHCP cấp; cần đặt DHCP reservation trên router sau này. N�
 
 Đồng hồ Overworld được đặt hệ số `0.6`, chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây. Thiết lập nằm trong dữ liệu world, được sao lưu cùng world; xem [đặc tả chu kỳ ngày và đêm](day-night-cycle.md).
 
+Truy cập ngoài LAN dùng agent Playit.gg riêng trên cùng Ubuntu, không thay đổi flow khởi động hoặc backup Minecraft; xem [đặc tả truy cập Internet](public-access.md). Secret của agent nằm ngoài phạm vi backup Minecraft.
+
 ## Backup
 
 Timer systemd `OnCalendar=hourly`, `Persistent=true`, chạy bù một lần sau thời gian host tắt. Timer không kéo dịch vụ Minecraft đang tắt lên. Có thể backup khi Minecraft đã dừng.
@@ -26,7 +28,7 @@ Timer systemd `OnCalendar=hourly`, `Persistent=true`, chạy bù một lần sau
 1. Khóa chống chạy chồng; xác minh `/mnt/data` là mount HDD đúng UUID, kiểm tra dung lượng còn trống. Nếu sai/thiếu thì báo lỗi, không ghi nhầm vào SSD.
 2. Nếu service đang chuyển trạng thái thì hủy và thử lại sau. Nếu đang chạy thì chờ log Done của lần khởi động hiện tại (tối đa 120 giây), gửi `save-off`, chờ xác nhận, gửi `save-all flush`, chờ `Saved the game`.
 3. Copy runtime sang staging HDD bằng rsync (timeout 240 giây); bỏ cache, libraries, versions, log, crash reports, session.lock. Giữ world cả 3 chiều, player data, config, danh sách người chơi và jar pin. Paper 26.3 thực tế dùng `world/dimensions/minecraft/{overworld,the_nether,the_end}` và `world/players/`; không giả định 3 thư mục world kiểu bản cũ. Copy thêm source scripts/systemd và manifest.
-4. Trong finally, gửi `save-on` và chờ xác nhận, kể cả khi copy thất bại. `ExecStopPost` là lớp khôi phục autosave bổ sung khi tiến trình backup bị kết thúc. Không có plugin ở cấu hình ban đầu; thêm plugin lưu database riêng thì phải đánh giá lại tính nhất quán.
+4. Trong finally, gửi `save-on` và chờ xác nhận, kể cả khi copy thất bại. `ExecStopPost` là lớp khôi phục autosave bổ sung khi tiến trình backup bị kết thúc. Plugin [JustAPing](player-ping.md) không ghi dữ liệu riêng; JAR nằm trong runtime và được copy cùng backup. Thêm plugin lưu database riêng thì phải đánh giá lại tính nhất quán.
 5. Sau khi bật autosave mới nén gzip mức 1; đọc toàn bộ archive kiểm tra, publish qua atomic rename và ghi SHA-256. Lệnh sync hoàn tất trước khi coi job thành công.
 6. Chỉ xóa archive của job này quá 7 ngày sau khi backup mới thành công. Không chạm file khác. Filename dùng UTC (`Z`); lịch timer theo timezone host.
 

@@ -4,6 +4,8 @@ Minecraft Java Edition **26.3**, Paper build **273** stable, Survival/Normal, t�
 
 Chu kỳ đủ ngày và đêm khoảng **33 phút 20 giây**, đồng hồ Overworld chạy ở hệ số `0.6`; tốc độ mô phỏng giữ nguyên. Xem [thiết lập thời gian](docs/core/day-night-cycle.md).
 
+Trong game, gõ **`/ping`** để xem độ trễ của chính bạn bằng ms (JustAPing, không cần OP hay mod phía client). Xem [chi tiết plugin](docs/core/player-ping.md).
+
 ## Vào chơi trong LAN
 
 1. Máy chơi kết nối cùng mạng nhà (không dùng guest Wi-Fi có client isolation).
@@ -11,7 +13,13 @@ Chu kỳ đủ ngày và đêm khoảng **33 phút 20 giây**, đồng hồ Over
 3. Multiplayer → Add Server: tên `VHBchieu Server`, địa chỉ `192.168.1.245:25565`.
 4. Chọn Join Server. Không cần modpack. Server dedicated có thể không tự hiện ở danh sách LAN; dùng Add Server hoặc Direct Connection.
 
-Whitelist đã bật, hiện có `Littlecuong`. Thêm tên nhân vật của bạn bè bằng console trước khi họ vào chơi. Chưa mở cổng Internet. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
+Whitelist đã bật, hiện có `Littlecuong`. Thêm tên nhân vật của bạn bè bằng console trước khi họ vào chơi. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
+
+## Vào chơi qua Internet
+
+Trong Minecraft Java **26.3**, vào Multiplayer → Add Server, nhập **`dismissed-pasadena.tun.ply.gg`**. Nếu client không tự tra SRV, dùng `dismissed-pasadena.tun.ply.gg:37875`. Bạn bè vẫn cần tài khoản hợp lệ và có tên trong whitelist.
+
+Playit.gg đã cài trên Ubuntu, ghép tài khoản và bật tunnel Minecraft Java; tự chạy cùng máy. Status/ping qua địa chỉ công khai đã thành công, ping lần đầu khoảng 297 ms từ máy Windows này; cần chơi thực tế để đánh giá độ trễ. Xem [trạng thái và vận hành tunnel](docs/core/public-access.md).
 
 ## Quản lý từ Windows
 

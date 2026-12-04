@@ -1,0 +1,18 @@
+{
+  "plugins": [
+    {
+      "name": "JustAPing",
+      "version": "1.0.0-26.3",
+      "plugin_version": "1.0.0",
+      "minecraft_version": "26.3",
+      "project_url": "https://modrinth.com/plugin/just-a-ping",
+      "modrinth_project_id": "wbNuNJR5",
+      "modrinth_version_id": "2KWnSF3W",
+      "url": "https://cdn.modrinth.com/data/wbNuNJR5/versions/2KWnSF3W/just-a-ping-public-1.0-Paper-26.3.jar",
+      "filename": "just-a-ping-public-1.0-Paper-26.3.jar",
+      "size": 2687,
+      "sha512": "92e0a7350915f22d54eba14a9e842b529a65b6cce9862af6a680404c80fba2c9587741a20e7d38101884038c11324b153a947dfca875e6f1eaafb2b11a57c9ff",
+      "sha256": "f805908703320f82afe23604991814a13398691d91b581955c8a6c4124eccf83"
+    }
+  ]
+}

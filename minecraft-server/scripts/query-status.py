@@ -42,10 +42,10 @@ def packet(sock, payload):
     sock.sendall(varint(len(payload)) + payload)
 
 
-def query(host, port):
+def query(host, port, protocol=-1):
     with socket.create_connection((host, port), timeout=8) as sock:
         address = host.encode()
-        packet(sock, b'\x00' + varint(-1) + varint(len(address)) + address + struct.pack('>H', port) + b'\x01')
+        packet(sock, b'\x00' + varint(protocol) + varint(len(address)) + address + struct.pack('>H', port) + b'\x01')
         packet(sock, b'\x00')
         length = read_varint(sock)
         if length > 1024 * 1024 or read_varint(sock) != 0:
@@ -61,4 +61,5 @@ def query(host, port):
 
 if __name__ == '__main__':
     print(json.dumps(query(sys.argv[1] if len(sys.argv) > 1 else '192.168.1.245',
-                           int(sys.argv[2]) if len(sys.argv) > 2 else 25565), indent=2))
+                           int(sys.argv[2]) if len(sys.argv) > 2 else 25565,
+                           int(sys.argv[3]) if len(sys.argv) > 3 else -1), indent=2))

@@ -32,3 +32,21 @@ Kết quả lúc khoảng 21:35 (UTC+7): **VHBchieu Server đang chạy và truy
 - Python compileall, Bash syntax, PowerShell parser: đạt.
 - systemd-analyze verify các unit dự án: đạt. Có cảnh báo CPUAccounting từ unit xfs có sẵn của Ubuntu, không thuộc dự án này.
 - Không commit hoặc sửa thay đổi có sẵn của skill home-server.
+
+## Cài Playit.gg lúc 22:08 (UTC+7)
+
+- Kho apt chính thức có `signed-by` riêng; cài mới duy nhất gói `playit 2.1.0-1`, không nâng gói khác. Unit `playit.service` enabled/active, user `playit`, daemon báo phiên bản 2.1.0. Owner đã ghép agent; secret lưu mode 0600, owner playit:playit.
+- `needrestart` do apt gọi đã tự restart Minecraft. Log xác nhận lưu các chiều, dừng thành công, khởi động lại `Done (11.693s)` lúc 22:08:15. Khi cài gói lần sau dùng `NEEDRESTART_MODE=l` để tránh restart dịch vụ ngoài lịch dự kiến.
+- Sau restart: Minecraft status/ping từ Windows thành công, Paper 26.3, 0/6 người; TPS 20/20/20; whitelist vẫn có đúng `Littlecuong`.
+- Tunnel `VHBchieu Minecraft` bật với tuyến Automatic Free, origin 192.168.1.245:25565, PROXY protocol None. DNS SRV của `dismissed-pasadena.tun.ply.gg` trỏ tới port 37875.
+- Status/ping từ Windows qua hostname công khai và port SRV, protocol 777: thành công, đúng `VHBchieu Server`, Paper 26.3, 0/6 người, ping 297 ms. Probe protocol -1 bị timeout; script query-status nhận thêm protocol tùy chọn để kiểm tra tunnel đúng phiên bản. Chưa có phiên chơi từ mạng ngoài riêng biệt.
+- Restart riêng Playit lúc 22:13:06: daemon giữ secret và nạp lại 1 tunnel. Probe ngay sau restart timeout, sau vài chục giây status/ping qua hostname thành công từ Windows (250–281 ms) và Ubuntu (290.89 ms). Minecraft không restart trong bước này, LAN/TPS vẫn bình thường. Không dùng IP công khai thay hostname: probe bằng IP bị reset.
+
+## Lệnh /ping lúc 22:22 (UTC+7)
+
+- Cài JustAPing 1.0.0, release dành riêng Paper 26.3 từ Modrinth, 2687 byte. Xác minh SHA-512 từ metadata nhà phát hành và SHA-256 `f805908703320f82afe23604991814a13398691d91b581955c8a6c4124eccf83`; pin trong `plugin-releases.json`.
+- Kiểm tra toàn bộ bytecode (2 class): đăng ký `/ping`, lấy `Player.getPing`, gửi riêng người gõ; không ghi dữ liệu hay mở kết nối mạng. `BasicCommand` trong Paper API thực tế mặc định permission=null và canUse=true nên không cần OP.
+- Backup trước cài thành công lúc 22:21:46. Đã thông báo restart trước 60 giây trong game; lúc dừng không có người chơi. Dừng sạch, đặt JAR rồi bật lại; `Enabling JustAPing v1.0.0`, `Done (11.197s)` lúc 22:22:19. Không dùng reload.
+- Console `plugins` có 1 Paper plugin JustAPing; `ping` được xử lý và trả `Ping: Not Found` đúng nhánh console. Không có người online sau restart nên chưa thử phản hồi `/ping` bằng client thật.
+- Status/ping LAN và Playit đều thành công sau khi cài (tunnel 250 ms), đúng Paper 26.3 và 0/6 người.
+- Backup sau cài: `vhbchieu-20261204T152244.585502Z.tar.gz`, SHA-256 `2c1fa69d03e8cc7c710797fd4088810cd356c935274b22cea063ede61a9a509b`; autosave đã bật lại. Xác minh checksum archive và JAR gốc bên trong khớp manifest.

@@ -1,6 +1,6 @@
 # VHBchieu Server
 
-Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft Java sinh tồn riêng cho 3–6 người, hiện chỉ chơi LAN.
+Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft Java sinh tồn riêng cho 3–6 người, có LAN và triển khai truy cập Internet qua Playit.gg theo yêu cầu owner.
 
 - Đọc [đặc tả vận hành và backup](docs/core/runtime-and-backup.md) trước khi sửa flow khởi động, lưu world, backup hoặc restore. Đồng bộ tài liệu khi thay đổi cốt lõi.
 - Bản quản lý Windows: `C:\Users\Admin\Desktop\home-server\minecraft-server`. Mọi script, cấu hình mẫu, tài liệu và bằng chứng kiểm tra của dự án đặt trong thư mục này.
@@ -10,8 +10,10 @@ Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft
 - Paper được pin trong `paper-release.json`, chỉ lấy nguồn chính thức và xác minh SHA-256. Không tự cập nhật, không tự đổi phiên bản world.
 - Owner đã chấp nhận Minecraft EULA ngày 2026-12-04 trong chat. Giữ `online-mode=true`. Whitelist đã bật ngày 2026-12-04 theo yêu cầu owner, đã thêm `Littlecuong`; chỉ thêm người chơi khác khi được yêu cầu. Quản lý danh sách bằng console `whitelist`, không ghi đè `runtime/whitelist.json` khi server đang chạy.
 - Cấu hình ban đầu: tối đa 6 người, heap 2–4 GiB, view distance 8, simulation distance 6, Survival/Normal. Không cài modpack hoặc plugin nếu chưa được yêu cầu.
+- Owner yêu cầu `/ping` ngày 2026-12-04: cài JustAPing đúng bản pin trong `plugin-releases.json`, mọi người chơi dùng được, không cần OP. Xem [đặc tả ping người chơi](docs/core/player-ping.md); không tự thêm/nâng plugin khác.
 - Đồng hồ Overworld đặt `rate=0.6`: một chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây, tốc độ mô phỏng giữ nguyên. Xem [đặc tả chu kỳ ngày và đêm](docs/core/day-night-cycle.md); chỉ đổi khi owner yêu cầu.
 - Không mở cổng router, RCON, quản lý web hay public Internet khi chưa được yêu cầu. Server bind IP LAN hiện tại; nếu DHCP đổi IP phải đồng bộ `runtime/server.properties` và cấu hình mẫu.
+- Owner yêu cầu Playit.gg ngày 2026-12-04; agent chạy qua `playit.service`, origin Minecraft phải là `192.168.1.245:25565`. Xem [đặc tả truy cập Internet](docs/core/public-access.md) để ghép tài khoản, kiểm tra tunnel và ngừng public. Không lưu secret vào repo.
 - Backup mỗi đầu giờ, giữ 7 ngày. Xác nhận đúng UUID HDD, save-off + save-all flush, rsync staging sang HDD, luôn save-on rồi mới nén/kiểm tra/hash/đổi tên atomic. Không xóa bản cũ trước khi có bản mới thành công.
 - Không sửa world đang chạy, không xóa/reset world, không restore đè dữ liệu hay nâng/hạ phiên bản khi chưa được yêu cầu. Restore thử phải dùng thư mục tách biệt và cổng loopback khác.
 - Kiểm tra phù hợp sau thay đổi: syntax/unit verify, startup log `Done`, Minecraft status/ping từ LAN, dừng/khởi động sạch, backup chạy thật và xác minh archive. Không kết luận đã thử 6 người nếu chưa có phiên chơi thực.
