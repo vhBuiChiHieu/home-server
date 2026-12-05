@@ -10,7 +10,7 @@ Minecraft tự tra DNS SRV `_minecraft._tcp.dismissed-pasadena.tun.ply.gg`; port
 
 - Tunnel chọn **Minecraft Java**, origin IP **192.168.1.245**, port **25565**. Không dùng `127.0.0.1`: Paper hiện chỉ bind IP LAN. Tắt PROXY protocol vì Paper chưa bật nhận giao thức này.
 - Agent dùng unit có sẵn của gói `playit.service`, chạy user riêng `playit`, đã enable và active; độc lập với `vhbchieu-minecraft.service`.
-- Giữ `online-mode=true`, whitelist bật, hiện chỉ có `Littlecuong`; thêm bạn bè bằng console khi owner yêu cầu. Không cần plugin Minecraft.
+- Giữ `online-mode=true`, whitelist bật, hiện có `Littlecuong`, `01Komori`; thêm bạn bè bằng console khi owner yêu cầu. Không cần plugin Minecraft.
 - Không thay đổi router hoặc DNS Cloudflare. Nếu DHCP đổi IP, cần đồng bộ bind IP, mẫu config và origin tunnel.
 
 ## Ghép tài khoản và trạng thái triển khai

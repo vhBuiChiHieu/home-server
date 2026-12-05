@@ -8,7 +8,7 @@ Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft
 - SSH theo skill home-server: `vhbchieu@192.168.1.245`, BatchMode, StrictHostKeyChecking=yes, HostKeyAlias=192.168.1.246; dùng `sudo -n`. Không đọc private key.
 - User dịch vụ `vhbmc` không có shell đăng nhập/sudo; code và unit do root sở hữu, chỉ runtime và backup được ghi bởi dịch vụ.
 - Paper được pin trong `paper-release.json`, chỉ lấy nguồn chính thức và xác minh SHA-256. Không tự cập nhật, không tự đổi phiên bản world.
-- Owner đã chấp nhận Minecraft EULA ngày 2026-12-04 trong chat. Giữ `online-mode=true`. Whitelist đã bật ngày 2026-12-04 theo yêu cầu owner, đã thêm `Littlecuong`; chỉ thêm người chơi khác khi được yêu cầu. Quản lý danh sách bằng console `whitelist`, không ghi đè `runtime/whitelist.json` khi server đang chạy.
+- Owner đã chấp nhận Minecraft EULA ngày 2026-12-04 trong chat. Giữ `online-mode=true`. Whitelist đã bật ngày 2026-12-04 theo yêu cầu owner, hiện có `Littlecuong`, `01Komori`; chỉ thêm người chơi khác khi được yêu cầu. Quản lý danh sách bằng console `whitelist`, không ghi đè `runtime/whitelist.json` khi server đang chạy.
 - Cấu hình ban đầu: tối đa 6 người, heap 2–4 GiB, view distance 8, simulation distance 6, Survival/Normal. Không cài modpack hoặc plugin nếu chưa được yêu cầu.
 - Owner yêu cầu `/ping` ngày 2026-12-04: cài JustAPing đúng bản pin trong `plugin-releases.json`, mọi người chơi dùng được, không cần OP. Xem [đặc tả ping người chơi](docs/core/player-ping.md); không tự thêm/nâng plugin khác.
 - Đồng hồ Overworld đặt `rate=0.6`: một chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây, tốc độ mô phỏng giữ nguyên. Xem [đặc tả chu kỳ ngày và đêm](docs/core/day-night-cycle.md); chỉ đổi khi owner yêu cầu.

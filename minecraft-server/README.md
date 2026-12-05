@@ -13,7 +13,7 @@ Trong game, gõ **`/ping`** để xem độ trễ của chính bạn bằng ms (
 3. Multiplayer → Add Server: tên `VHBchieu Server`, địa chỉ `192.168.1.245:25565`.
 4. Chọn Join Server. Không cần modpack. Server dedicated có thể không tự hiện ở danh sách LAN; dùng Add Server hoặc Direct Connection.
 
-Whitelist đã bật, hiện có `Littlecuong`. Thêm tên nhân vật của bạn bè bằng console trước khi họ vào chơi. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
+Whitelist đã bật, hiện có `Littlecuong`, `01Komori`. Thêm tên nhân vật của bạn bè bằng console trước khi họ vào chơi. Nếu IP DHCP đổi, cần cập nhật địa chỉ server và bind IP. Nên nối Ethernet và đặt DHCP reservation trên router.
 
 ## Vào chơi qua Internet
 
