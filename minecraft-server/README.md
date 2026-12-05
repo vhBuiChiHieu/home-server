@@ -46,10 +46,10 @@ Chạy `manage.ps1` trong thư mục này, ví dụ:
 
 Console chỉ dành quản trị, không công khai. Để cấp quyền operator khi thật sự cần: `op TenNhanVat`; chưa có OP nào được cấp tự động. Khi bật whitelist, thêm đủ bạn bè trước.
 
-## Backup mỗi giờ
+## Backup mỗi 3 giờ
 
 - Đích HDD: `/mnt/data/minecraft-server/backups`.
-- Mỗi đầu giờ, giữ 7 ngày. Khi máy tắt sẽ chạy bù một lần sau khi bật.
+- Mỗi 3 giờ vào 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 theo giờ Việt Nam, giữ 7 ngày. Khi máy tắt sẽ chạy bù một lần sau khi bật.
 - Sao lưu cả world, Nether, End, dữ liệu nhân vật, config và jar pin. Có file SHA-256 kèm archive.
 - Khi backup đang chụp world, autosave được tạm dừng và bật lại ngay sau copy; không dừng phiên chơi.
 - `manage.ps1 backup` chạy thử một bản ngay; `backups` xem lịch timer, file và journal.

@@ -1,8 +1,8 @@
 [Unit]
-Description=Back up VHBchieu Server every hour
+Description=Back up VHBchieu Server every 3 hours
 
 [Timer]
-OnCalendar=hourly
+OnCalendar=*-*-* 00/3:00:00
 Persistent=true
 AccuracySec=1s
 Unit=vhbchieu-minecraft-backup.service

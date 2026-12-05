@@ -23,7 +23,7 @@ Truy cập ngoài LAN dùng agent Playit.gg riêng trên cùng Ubuntu, không th
 
 ## Backup
 
-Timer systemd `OnCalendar=hourly`, `Persistent=true`, chạy bù một lần sau thời gian host tắt. Timer không kéo dịch vụ Minecraft đang tắt lên. Có thể backup khi Minecraft đã dừng.
+Timer systemd `OnCalendar=*-*-* 00/3:00:00`, `Persistent=true`, chạy mỗi 3 giờ vào 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 theo timezone host `Asia/Ho_Chi_Minh` (UTC+7); chạy bù một lần sau thời gian host tắt. Lịch đổi theo yêu cầu owner ngày 2026-12-05. Timer không kéo dịch vụ Minecraft đang tắt lên. Có thể backup khi Minecraft đã dừng.
 
 1. Khóa chống chạy chồng; xác minh `/mnt/data` là mount HDD đúng UUID, kiểm tra dung lượng còn trống. Nếu sai/thiếu thì báo lỗi, không ghi nhầm vào SSD.
 2. Nếu service đang chuyển trạng thái thì hủy và thử lại sau. Nếu đang chạy thì chờ log Done của lần khởi động hiện tại (tối đa 120 giây), gửi `save-off`, chờ xác nhận, gửi `save-all flush`, chờ `Saved the game`.
@@ -32,7 +32,7 @@ Timer systemd `OnCalendar=hourly`, `Persistent=true`, chạy bù một lần sau
 5. Sau khi bật autosave mới nén gzip mức 1; đọc toàn bộ archive kiểm tra, publish qua atomic rename và ghi SHA-256. Lệnh sync hoàn tất trước khi coi job thành công.
 6. Chỉ xóa archive của job này quá 7 ngày sau khi backup mới thành công. Không chạm file khác. Filename dùng UTC (`Z`); lịch timer theo timezone host.
 
-Backup tạm ngưng ghi world khi chụp dữ liệu, người chơi vẫn có thể chơi. Không phải snapshot transaction cho plugin/database; phải mở rộng flow trước khi thêm loại đó. Nếu HDD đầy hoặc thiếu mount, xem journal job; timer sẽ thử lại giờ kế tiếp. Backup nằm trên cùng máy nên không thay thế bản offsite.
+Backup tạm ngưng ghi world khi chụp dữ liệu, người chơi vẫn có thể chơi. Không phải snapshot transaction cho plugin/database; phải mở rộng flow trước khi thêm loại đó. Nếu HDD đầy hoặc thiếu mount, xem journal job; timer sẽ thử lại ở mốc 3 giờ kế tiếp. Backup nằm trên cùng máy nên không thay thế bản offsite.
 
 ## Khôi phục
 

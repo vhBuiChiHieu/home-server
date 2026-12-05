@@ -15,7 +15,7 @@ Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft
 - Đồng hồ Overworld đặt `rate=0.6`: một chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây, tốc độ mô phỏng giữ nguyên. Xem [đặc tả chu kỳ ngày và đêm](docs/core/day-night-cycle.md); chỉ đổi khi owner yêu cầu.
 - Không mở cổng router, RCON, quản lý web hay public Internet khi chưa được yêu cầu. Server bind IP LAN hiện tại; nếu DHCP đổi IP phải đồng bộ `runtime/server.properties` và cấu hình mẫu.
 - Owner yêu cầu Playit.gg ngày 2026-12-04; agent chạy qua `playit.service`, origin Minecraft phải là `192.168.1.245:25565`. Xem [đặc tả truy cập Internet](docs/core/public-access.md) để ghép tài khoản, kiểm tra tunnel và ngừng public. Không lưu secret vào repo.
-- Backup mỗi đầu giờ, giữ 7 ngày. Xác nhận đúng UUID HDD, save-off + save-all flush, rsync staging sang HDD, luôn save-on rồi mới nén/kiểm tra/hash/đổi tên atomic. Không xóa bản cũ trước khi có bản mới thành công.
+- Backup mỗi 3 giờ vào 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 theo giờ Việt Nam, giữ 7 ngày. Xác nhận đúng UUID HDD, save-off + save-all flush, rsync staging sang HDD, luôn save-on rồi mới nén/kiểm tra/hash/đổi tên atomic. Không xóa bản cũ trước khi có bản mới thành công.
 - Không sửa world đang chạy, không xóa/reset world, không restore đè dữ liệu hay nâng/hạ phiên bản khi chưa được yêu cầu. Restore thử phải dùng thư mục tách biệt và cổng loopback khác.
 - Kiểm tra phù hợp sau thay đổi: syntax/unit verify, startup log `Done`, Minecraft status/ping từ LAN, dừng/khởi động sạch, backup chạy thật và xác minh archive. Không kết luận đã thử 6 người nếu chưa có phiên chơi thực.
 - Tận dụng CodeGraph trước khi đọc/locate code nếu repo đã được index. Context7 cho API/CLI/library docs; không tự index dự án.

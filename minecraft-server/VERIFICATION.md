@@ -64,3 +64,11 @@ Kết quả lúc khoảng 21:35 (UTC+7): **VHBchieu Server đang chạy và truy
 - ops.json vẫn rỗng, whitelist giữ Littlecuong và 01Komori. Không cấp OP hoặc cài plugin thứ ba.
 - Backup script bổ sung copy plugin-releases.json nếu có; Python compile đạt. Backup sau cài lúc server đã dừng: `vhbchieu-20261205T122135.426427Z.tar.gz`, 56653531 byte, SHA-256 `7d01bfab8046e08d1baa554589e72627c28be66699c656b48e1bc3bdf1ad953c`. Đã kiểm tra checksum archive, manifest, cả ba JAR và hai config plugin/permissions bên trong; was_running=false.
 - Bằng chứng: `verification/qol-20261205/result.json`; hướng dẫn: `docs/core/survival-qol.md`. Đã đồng bộ manifest, mẫu cấu hình, tài liệu và script backup sang Ubuntu.
+
+## Đổi lịch backup mỗi 3 giờ — 2026-12-05
+
+- Theo yêu cầu owner, đổi timer sang `OnCalendar=*-*-* 00/3:00:00`, giữ `Persistent=true` và retention 7 ngày; đồng bộ source timer, README, AGENTS và đặc tả vận hành lên Ubuntu.
+- `systemd-analyze calendar --iterations=4` xác nhận các mốc tiếp theo 00:00, 03:00, 06:00, 09:00 ngày 2026-12-06 UTC+7. Unit verify đạt; chỉ có cảnh báo CPUAccounting từ unit xfs hệ thống, không thuộc Minecraft.
+- Đã daemon-reload và restart riêng backup timer; timer enabled/active, lịch tiếp theo `2026-12-06 00:00:00 +07`. SHA-256 source timer và unit cài đặt cùng là `6f0f1e4b8882448b1702c02b2cca227cda7ba7550cb9b0961e85b809ce6d9d01`.
+- Minecraft tiếp tục active, MainPID=41001 và thời điểm khởi động `2026-12-05 19:29:54 +07` không đổi. Không chạy thêm backup thủ công hoặc restart Minecraft cho thay đổi lịch.
+- Kiểm tra danh sách thành phần archive `vhbchieu-20261205T150000.881403Z.tar.gz`: file nén 60,628,367 byte, tổng nội dung trước nén 72,726,904 byte; Paper JAR 55,322,066 byte, world 15,632,813 byte, plugins 1,724,732 byte, cấu hình/source/manifest còn lại 47,293 byte. Số liệu trước nén không phải dung lượng nén riêng của từng thành phần.
