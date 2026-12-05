@@ -50,3 +50,17 @@ Kết quả lúc khoảng 21:35 (UTC+7): **VHBchieu Server đang chạy và truy
 - Console `plugins` có 1 Paper plugin JustAPing; `ping` được xử lý và trả `Ping: Not Found` đúng nhánh console. Không có người online sau restart nên chưa thử phản hồi `/ping` bằng client thật.
 - Status/ping LAN và Playit đều thành công sau khi cài (tunnel 250 ms), đúng Paper 26.3 và 0/6 người.
 - Backup sau cài: `vhbchieu-20261204T152244.585502Z.tar.gz`, SHA-256 `2c1fa69d03e8cc7c710797fd4088810cd356c935274b22cea063ede61a9a509b`; autosave đã bật lại. Xác minh checksum archive và JAR gốc bên trong khớp manifest.
+
+## QoL Chestsort+ và GSit ngày 2026-12-05, 19:21 UTC+7
+
+- Trước cài server đã inactive từ 15:15. Owner yêu cầu giữ tắt sau kiểm tra. Đã chạy thử rồi dừng sạch, trạng thái cuối inactive, Result=success, exit 0.
+- Cài Chestsort+ 0.7.0 (83062 byte) và GSit 3.8.0 (878711 byte); SHA-512 từ Modrinth và SHA-256 đều khớp trên Windows, Ubuntu và JAR trong archive. Không thay Paper hoặc JustAPing.
+- Backup trước: `vhbchieu-20261205T121433.447740Z.tar.gz`, SHA-256 `85d1a2562427a9121776464bdf4224053c0bcea6a67dac563451256fbdc5b046`.
+- Sau clean restart: Enabling cả hai plugin, GSit successfully enabled, Done (12.454s) lúc 19:20:29; lần khởi động cuối không có WARN/ERROR. Console plugins có đủ ba plugin, chestsort version=0.7.0. Lần đầu gửi lệnh sát startup có lỗi context; kiểm tra lại sau khi sẵn sàng và clean restart đều thành công.
+- Status/ping LAN và Playit đều đạt; tunnel 265 ms. TPS không người 20/20/20. Chưa thử client thật hoặc tải 3–6 người.
+- Chestsort lưu tùy chọn từng người, mặc định đều tắt: cần `/chestsort` bật Chestsort, chọn Shift + Left Click, giữ Auto OFF. Chỉ sắp xếp vùng được bấm; không có khóa cứng hotbar. Không sửa player data.
+- GSit chỉ ngồi/nằm; tắt PlayerSit, crawl triggers, lay-rest, lay-night-skip; đứng dậy khi bị đánh. Mẫu config khớp byte với runtime sau restart.
+- `verification/qol-20261205/PermissionCheck.java` chạy độc lập bằng API và NormalPaperPermissionManager đúng bản triển khai: 15 assertion non-OP đạt. Không cài nó thành plugin.
+- ops.json vẫn rỗng, whitelist giữ Littlecuong và 01Komori. Không cấp OP hoặc cài plugin thứ ba.
+- Backup script bổ sung copy plugin-releases.json nếu có; Python compile đạt. Backup sau cài lúc server đã dừng: `vhbchieu-20261205T122135.426427Z.tar.gz`, 56653531 byte, SHA-256 `7d01bfab8046e08d1baa554589e72627c28be66699c656b48e1bc3bdf1ad953c`. Đã kiểm tra checksum archive, manifest, cả ba JAR và hai config plugin/permissions bên trong; was_running=false.
+- Bằng chứng: `verification/qol-20261205/result.json`; hướng dẫn: `docs/core/survival-qol.md`. Đã đồng bộ manifest, mẫu cấu hình, tài liệu và script backup sang Ubuntu.

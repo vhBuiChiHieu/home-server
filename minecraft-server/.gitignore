@@ -3,3 +3,6 @@ runtime/
 *.jar
 *.tar.gz
 *.partial
+
+# Temporary plugin downloads and inspected upstream sources
+/staging/

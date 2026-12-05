@@ -13,6 +13,34 @@
       "size": 2687,
       "sha512": "92e0a7350915f22d54eba14a9e842b529a65b6cce9862af6a680404c80fba2c9587741a20e7d38101884038c11324b153a947dfca875e6f1eaafb2b11a57c9ff",
       "sha256": "f805908703320f82afe23604991814a13398691d91b581955c8a6c4124eccf83"
+    },
+    {
+      "name": "Chestsort+",
+      "version": "0.7.0",
+      "plugin_version": "0.7.0",
+      "minecraft_version": "26.3",
+      "project_url": "https://modrinth.com/plugin/chestsort-plus",
+      "modrinth_project_id": "nIk7yzza",
+      "modrinth_version_id": "JDKUGnl9",
+      "url": "https://cdn.modrinth.com/data/nIk7yzza/versions/JDKUGnl9/chestsort-plus-0.7.0.jar",
+      "filename": "chestsort-plus-0.7.0.jar",
+      "size": 83062,
+      "sha512": "996aad16ec3234c92100061ead816491df8ddbeb5b9770ff34fd92c085de615637a61652b39e39e4ecb4ba30aabcda45a2407a56762175e8c6af6ed35e923068",
+      "sha256": "ce6af7bfac30f9d014146c63fbebe64fb21af49fd91ae64928e8117072cd39a0"
+    },
+    {
+      "name": "GSit",
+      "version": "3.8.0",
+      "plugin_version": "3.8.0",
+      "minecraft_version": "26.3",
+      "project_url": "https://modrinth.com/plugin/gsit",
+      "modrinth_project_id": "GOHbQGyX",
+      "modrinth_version_id": "ybfOKLzp",
+      "url": "https://cdn.modrinth.com/data/GOHbQGyX/versions/ybfOKLzp/GSit-3.8.0.jar",
+      "filename": "GSit-3.8.0.jar",
+      "size": 878711,
+      "sha512": "df3f3e1de5e466071330c7b96ce84508c445bde64470f18660ad1e06b07d13e540acf88495c5b925dfd922c3d18548fa5695936c750636da18cf01d3ee349470",
+      "sha256": "ac6c759cf9601769e471579f9f6515e558d259e85d0068f22f99164f4ddae00f"
     }
   ]
 }

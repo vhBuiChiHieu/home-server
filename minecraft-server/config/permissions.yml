@@ -1,0 +1,18 @@
+# Defaults for all players; no OP and no permission-manager plugin required.
+vhb.qol:
+  description: Survival QoL defaults approved by owner on 2026-12-05
+  default: true
+  children:
+    chestsort.use: true
+    GSit.Sit: true
+    GSit.SitClick: true
+    GSit.SitToggle: true
+    GSit.Lay: true
+    GSit.PlayerSit: false
+    GSit.PlayerSitToggle: false
+    GSit.Crawl: false
+    GSit.CrawlSneak: false
+    GSit.CrawlToggle: false
+    GSit.LegsUp: false
+    GSit.BellyFlop: false
+    GSit.Spin: false

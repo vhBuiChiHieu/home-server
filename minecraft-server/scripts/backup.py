@@ -70,6 +70,8 @@ def main():
                                 str(RUNTIME) + '/', str(stage / 'runtime') + '/'],
                                check=True, timeout=240)
                 shutil.copy2(ROOT / 'paper-release.json', stage)
+                if (ROOT / 'plugin-releases.json').is_file():
+                    shutil.copy2(ROOT / 'plugin-releases.json', stage)
                 shutil.copytree(ROOT / 'systemd', stage / 'systemd')
                 shutil.copytree(ROOT / 'scripts', stage / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
             finally:

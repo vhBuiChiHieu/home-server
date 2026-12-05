@@ -6,6 +6,8 @@ Chu kỳ đủ ngày và đêm khoảng **33 phút 20 giây**, đồng hồ Over
 
 Trong game, gõ **`/ping`** để xem độ trễ của chính bạn bằng ms (JustAPing, không cần OP hay mod phía client). Xem [chi tiết plugin](docs/core/player-ping.md).
 
+QoL đã cài: **Chestsort+** để sắp xếp rương/túi bằng thao tác thủ công, **GSit** với `/sit` và `/lay`. Mỗi người mở `/chestsort` để bật Chestsort và chọn Shift + Left Click, giữ hai mục Auto Sort ở OFF; chỉ bấm vào ô trống vùng túi chính/rương để giữ hotbar. Xem [hướng dẫn và giới hạn](docs/core/survival-qol.md).
+
 ## Vào chơi trong LAN
 
 1. Máy chơi kết nối cùng mạng nhà (không dùng guest Wi-Fi có client isolation).
