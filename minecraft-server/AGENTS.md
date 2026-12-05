@@ -5,7 +5,7 @@ Phạm vi: toàn bộ thư mục `minecraft-server/`. Đây là server Minecraft
 - Đọc [đặc tả vận hành và backup](docs/core/runtime-and-backup.md) trước khi sửa flow khởi động, lưu world, backup hoặc restore. Đồng bộ tài liệu khi thay đổi cốt lõi.
 - Bản quản lý Windows: `C:\Users\Admin\Desktop\home-server\minecraft-server`. Mọi script, cấu hình mẫu, tài liệu và bằng chứng kiểm tra của dự án đặt trong thư mục này.
 - Bản triển khai Ubuntu: `/srv/minecraft-server`, runtime trên SSD tại `runtime/`; HDD backup tại `/mnt/data/minecraft-server/backups`. Unit systemd được cài tại `/etc/systemd/system` từ bản gốc trong `systemd/`.
-- SSH theo skill home-server: `vhbchieu@192.168.1.245`, BatchMode, StrictHostKeyChecking=yes, HostKeyAlias=192.168.1.246; dùng `sudo -n`. Không đọc private key.
+- SSH theo skill home-server qua `./ssh.ps1 '<lệnh>'`; mặc định `vhbchieu@192.168.1.245`, BatchMode, timeout 10s, StrictHostKeyChecking=yes, HostKeyAlias=192.168.1.246. Ghi đè từng lần bằng `-Target`/`-Option @{...}`; `manage.ps1` dùng chung wrapper. Xem [SSH từ Windows](docs/core/windows-ssh.md); dùng `sudo -n`, không đọc private key.
 - User dịch vụ `vhbmc` không có shell đăng nhập/sudo; code và unit do root sở hữu, chỉ runtime và backup được ghi bởi dịch vụ.
 - Paper được pin trong `paper-release.json`, chỉ lấy nguồn chính thức và xác minh SHA-256. Không tự cập nhật, không tự đổi phiên bản world.
 - Owner đã chấp nhận Minecraft EULA ngày 2026-12-04 trong chat. Giữ `online-mode=true`. Whitelist đã bật ngày 2026-12-04 theo yêu cầu owner, hiện có `Littlecuong`, `01Komori`; chỉ thêm người chơi khác khi được yêu cầu. Quản lý danh sách bằng console `whitelist`, không ghi đè `runtime/whitelist.json` khi server đang chạy.

@@ -25,6 +25,8 @@ Playit.gg đã cài trên Ubuntu, ghép tài khoản và bật tunnel Minecraft 
 
 ## Quản lý từ Windows
 
+SSH trực tiếp bằng `.\ssh.ps1 'uptime'`, hoặc `.\ssh.ps1` để mở shell. Ghi đè cho lần gọi hiện tại, ví dụ `.\ssh.ps1 'uptime' -Option @{ConnectTimeout=20}`; đổi địa chỉ/user bằng `-Target 'user@ip'`. Xem [tham số và ví dụ SSH](docs/core/windows-ssh.md).
+
 Chạy `manage.ps1` trong thư mục này, ví dụ:
 
 ```powershell

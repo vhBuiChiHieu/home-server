@@ -2,10 +2,11 @@ param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('status','start','stop','restart','logs','backup','backups','console')]
     [string]$Action,
-    [string]$Command
+    [string]$Command,
+    [string]$Target,
+    [hashtable]$Option = @{}
 )
 $ErrorActionPreference = 'Stop'
-$sshArgs = @('-o','BatchMode=yes','-o','ConnectTimeout=10','-o','StrictHostKeyChecking=yes','-o','HostKeyAlias=192.168.1.246','vhbchieu@192.168.1.245')
 switch ($Action) {
     'status' { $remote = 'systemctl status vhbchieu-minecraft.service --no-pager; systemctl list-timers vhbchieu-minecraft-backup.timer --no-pager' }
     'start' { $remote = 'sudo -n systemctl start vhbchieu-minecraft.service' }
@@ -21,5 +22,7 @@ switch ($Action) {
         $remote = "printf %s '$encoded' | base64 -d | sudo -n -u vhbmc python3 /srv/minecraft-server/scripts/console-stdin.py"
     }
 }
-& ssh @sshArgs $remote
+$connection = @{Command=$remote; Option=$Option}
+if ($PSBoundParameters.ContainsKey('Target')) { $connection.Target = $Target }
+& (Join-Path $PSScriptRoot 'ssh.ps1') @connection
 if ($LASTEXITCODE -ne 0) { throw "Remote action failed with exit code $LASTEXITCODE" }
