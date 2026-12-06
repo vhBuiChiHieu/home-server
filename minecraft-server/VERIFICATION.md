@@ -21,3 +21,10 @@ World được owner chốt ngày 2026-12-06: `minecraft:normal`, seed `-4438388
 - SharedSpawn 1.0.0: 35 assertion hành vi với API Paper, không gọi setter điểm hồi sinh cá nhân, build lặp lại có cùng hash. Kết quả và log tại `verification/sharedspawn-20261206/`; lỗi ghi file trong log là kiểm thử lỗi có chủ đích.
 - Chestsort+ 0.7.0 và GSit 3.8.0: 15 assertion quyền non-OP; mã kiểm tra và kết quả tại `verification/qol-20261205/`.
 - Phiên bản và hash plugin pin tại `plugin-releases.json`. Không cài thêm hoặc nâng plugin trong thao tác này.
+
+## Triển khai Git
+
+- Ngày 2026-12-06: Windows và checkout Ubuntu nối `origin/main`, chỉ fast-forward; production tách Git. Đã chạy `deploy.ps1 check`, triển khai thật commit `6e71992`, triển khai lại cùng commit và `mc-update status`.
+- Backup trước triển khai hoàn tất, autosave bật lại. Không cần restart trong lần setup; PID giữ nguyên, 6 file cấu hình runtime giữ nguyên SHA-256. LAN và Playit status/ping protocol 777 thành công.
+- 7 bài kiểm tra tự động trên Ubuntu bao gồm snapshot commit, chặn runtime/symlink, giữ world, rollback source/unit và phân loại restart. Nhánh rollback/restart được kiểm tra bằng mô phỏng; lần triển khai thật không thử khởi động lỗi trên world đang chơi.
+- Đã thử chặn checkout bẩn trên Windows/Ubuntu, SHA remote ngoài dự kiến và chạy Git runner bằng root. Chi tiết tại `verification/git-deployment/result.json`; quy trình tại [đặc tả triển khai](docs/core/git-deployment.md).

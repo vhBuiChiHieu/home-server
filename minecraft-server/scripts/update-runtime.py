@@ -9,12 +9,14 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
 
 ROOT = Path('/srv/minecraft-server')
 STATE = Path('/var/lib/vhbchieu-minecraft-deploy')
+UNITS = Path('/etc/systemd/system')
 SERVICE = 'vhbchieu-minecraft.service'
 RESTART_FILES = {'scripts/start.sh', 'scripts/stop.py', 'scripts/console.py',
                  'scripts/console-stdin.py'}
@@ -185,7 +187,7 @@ def apply(source, paths, active):
     old_units = rollback / '_installed_units'
     old_units.mkdir()
     for name in units:
-        unit = Path('/etc/systemd/system') / Path(name).name
+        unit = UNITS / Path(name).name
         if unit.exists():
             shutil.copyfile(unit, old_units / unit.name)
     restarting = active and needs_restart(paths)
@@ -197,7 +199,7 @@ def apply(source, paths, active):
         with (ROOT / '.backup.lock').open() as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             publish(source, ROOT, paths)
-            publish(source / 'systemd', Path('/etc/systemd/system'), [Path(p).name for p in units])
+            publish(source / 'systemd', UNITS, [Path(p).name for p in units])
             if units:
                 run('systemctl', 'daemon-reload')
                 if 'systemd/vhbchieu-minecraft-backup.timer' in units:
@@ -215,7 +217,7 @@ def apply(source, paths, active):
         with (ROOT / '.backup.lock').open() as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             publish(rollback, ROOT, paths)
-            publish(old_units, Path('/etc/systemd/system'), [Path(p).name for p in units])
+            publish(old_units, UNITS, [Path(p).name for p in units])
             if units:
                 run('systemctl', 'daemon-reload')
                 if 'systemd/vhbchieu-minecraft-backup.timer' in units:
@@ -256,7 +258,7 @@ def main():
                     raise RuntimeError(f'{name} removed; use the reviewed runtime/plugin migration flow')
             for unit in (source / 'systemd').iterdir():
                 name = f'systemd/{unit.name}'
-                if digest(unit) != digest(Path('/etc/systemd/system') / unit.name) and name not in paths:
+                if digest(unit) != digest(UNITS / unit.name) and name not in paths:
                     paths.append(name)
             paths.sort()
             report = {'candidate_commit': args.commit, 'deployed_commit': previous.get('commit'),
@@ -265,7 +267,10 @@ def main():
             print(json.dumps(report, indent=2), flush=True)
             if args.action == 'check':
                 return
-            rollback = None
+            if not paths and previous.get('commit') == args.commit:
+                print(json.dumps({'deployment': 'no-op', 'commit': args.commit, 'health': report['health']}, indent=2))
+                return
+            rollback = previous.get('rollback_source')
             if paths:
                 if active and needs_restart(paths) and report['health'].get('players'):
                     raise RuntimeError('Players are online; retry deployment when empty')
@@ -283,4 +288,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (RuntimeError, subprocess.CalledProcessError, BlockingIOError) as error:
+        print(f'DEPLOY_ERROR: {error}', file=sys.stderr)
+        raise SystemExit(1)

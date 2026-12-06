@@ -1,0 +1,35 @@
+{
+  "checked_on": "2026-12-06",
+  "timezone": "Asia/Bangkok",
+  "initial_smoke_commit": "6e71992df25565e2f0e09c4d7561329772c9250a",
+  "ubuntu_checkout": "/home/vhbchieu/home-server",
+  "production": "/srv/minecraft-server",
+  "automated_tests_passed": 7,
+  "windows_dirty_checkout_blocked": true,
+  "ubuntu_dirty_checkout_blocked": true,
+  "unexpected_remote_sha_blocked": true,
+  "root_git_runner_blocked": true,
+  "check_passed": true,
+  "real_deployment_passed": true,
+  "repeat_deployment_changed_files": [],
+  "source_drift": [],
+  "server_pid_before_and_after": 221493,
+  "runtime_config_files_unchanged": 6,
+  "minecraft_protocol": 777,
+  "lan_ping_passed": true,
+  "public_playit_ping_passed": true,
+  "backup_timer_active": true,
+  "playit_service_active": true,
+  "pre_deployment_backup": {
+    "path": "/mnt/data/minecraft-server/backups/vhbchieu-20261206T132323.226412Z.tar.gz",
+    "bytes": 64550426,
+    "sha256": "e40b21b608dc829c3440ca109589ea4051b9fea76188056d85f796b9df6d9a18",
+    "archive_verified_by_backup_job": true,
+    "autosave_resumed": true
+  },
+  "limits": {
+    "restart_and_rollback_tested_with_mocks": true,
+    "production_failure_not_injected": true,
+    "multiplayer_client_session_not_tested": true
+  }
+}

@@ -1,5 +1,6 @@
 """Run on Ubuntu: python3 -m unittest discover -s tests -v."""
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import subprocess
@@ -70,6 +71,38 @@ class DeploymentTests(unittest.TestCase):
         self.assertFalse(deploy.needs_restart(['README.md', 'scripts/backup.py']))
         self.assertTrue(deploy.needs_restart(['scripts/start.sh']))
         self.assertTrue(deploy.needs_restart(['systemd/vhbchieu-minecraft.service']))
+
+    def test_failed_deployment_restores_installed_unit_separately_from_source(self):
+        name = 'systemd/vhbchieu-minecraft.service'
+        self.put(self.source, name, 'new unit')
+        self.put(self.live, name, 'old source unit')
+        self.put(self.live, '.backup.lock', '')
+        state, units = Path(self.temp.name) / 'state', Path(self.temp.name) / 'units'
+        state.mkdir()
+        self.put(units, 'vhbchieu-minecraft.service', 'old installed unit')
+        with patch.object(deploy, 'ROOT', self.live), patch.object(deploy, 'STATE', state), \
+                patch.object(deploy, 'UNITS', units), patch.object(deploy, 'run'), \
+                patch.object(deploy.subprocess, 'run'), \
+                patch.object(deploy, 'health', side_effect=[{'players': 0}, RuntimeError('bad startup')]):
+            with self.assertRaisesRegex(RuntimeError, 'bad startup'):
+                deploy.apply(self.source, [name], True)
+        self.assertEqual((self.live / name).read_text(), 'old source unit')
+        self.assertEqual((units / 'vhbchieu-minecraft.service').read_text(), 'old installed unit')
+
+    def test_preflight_allows_crlf_normalization_but_rejects_runtime_migration(self):
+        self.put(self.live, 'runtime/paper.jar', 'pinned jar fixture')
+        release = json.dumps({'sha256': deploy.digest(self.live / 'runtime/paper.jar')})
+        for folder in (self.source, self.live):
+            self.put(folder, 'paper-release.json', release)
+            self.put(folder, 'plugin-releases.json', '{"plugins": []}')
+        self.put(self.source, 'config/permissions.yml', 'defaults: true\n')
+        (self.live / 'config').mkdir()
+        (self.live / 'config/permissions.yml').write_bytes(b'defaults: true\r\n')
+        with patch.object(deploy, 'ROOT', self.live):
+            deploy.verify_runtime(self.source)
+            self.put(self.source, 'config/permissions.yml', 'defaults: false\n')
+            with self.assertRaisesRegex(RuntimeError, 'migration'):
+                deploy.verify_runtime(self.source)
 
     def test_snapshot_uses_commit_and_excludes_dirty_and_untracked_files(self):
         repo = Path(self.temp.name) / 'repo'
