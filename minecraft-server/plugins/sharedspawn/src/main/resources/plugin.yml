@@ -1,0 +1,10 @@
+name: SharedSpawn
+version: 1.0.0
+main: vn.vhbchieu.sharedspawn.SharedSpawnPlugin
+api-version: '26.3'
+description: Shared death respawn with a UUID manager allowlist.
+author: VHBchieu
+commands:
+  sharedspawn:
+    description: Quan ly diem hoi sinh chung
+    usage: /sharedspawn <set|on|off|status>

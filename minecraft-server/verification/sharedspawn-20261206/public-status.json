@@ -1,0 +1,17 @@
+{
+  "host": "dismissed-pasadena.tun.ply.gg",
+  "port": 37875,
+  "latency_ms": 282.0,
+  "status": {
+    "description": "VHBchieu Server",
+    "players": {
+      "max": 6,
+      "online": 0
+    },
+    "version": {
+      "name": "Paper 26.3",
+      "protocol": 777
+    },
+    "enforcesSecureChat": true
+  }
+}

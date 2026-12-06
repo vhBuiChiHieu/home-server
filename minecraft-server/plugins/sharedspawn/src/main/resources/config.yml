@@ -1,0 +1,6 @@
+# Management allowlist; independent of the server join whitelist. No OP bypass.
+# 01Komori
+allowed-managers:
+  - '683251d0-0dd1-498d-a434-02cc557861a2'
+enabled: false
+# Filled by /sharedspawn set; preserved when switched off.

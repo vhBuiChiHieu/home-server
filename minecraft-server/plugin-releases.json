@@ -41,6 +41,17 @@
       "size": 878711,
       "sha512": "df3f3e1de5e466071330c7b96ce84508c445bde64470f18660ad1e06b07d13e540acf88495c5b925dfd922c3d18548fa5695936c750636da18cf01d3ee349470",
       "sha256": "ac6c759cf9601769e471579f9f6515e558d259e85d0068f22f99164f4ddae00f"
+    },
+    {
+      "name": "SharedSpawn",
+      "version": "1.0.0",
+      "plugin_version": "1.0.0",
+      "minecraft_version": "26.3",
+      "source": "plugins/sharedspawn",
+      "build": "bash plugins/sharedspawn/build.sh /srv/minecraft-server/runtime",
+      "filename": "SharedSpawn-1.0.0.jar",
+      "size": 13698,
+      "sha256": "88093ff11485b7faa9992e7f8ba1ffea0c29216367d67b674efc460212d660e8"
     }
   ]
 }

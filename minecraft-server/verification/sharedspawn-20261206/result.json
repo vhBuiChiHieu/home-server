@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "plugin": "SharedSpawn 1.0.0",
+  "paper": "26.3 build 273",
+  "java": 25,
+  "behavioral_assertions_passed": 35,
+  "build_log_note": "The SEVERE file-save error is an intentional failure-injection test. All 35 assertions pass.",
+  "personal_spawn_setter_calls_in_tests": 0,
+  "reproducible_build_verified": true,
+  "pre_install_backup": "vhbchieu-20261206T120841.840562Z.tar.gz",
+  "offline_post_install_backup": "vhbchieu-20261206T121007.420272Z.tar.gz",
+  "archive_checksum_and_jar_config_manifest_verified": true,
+  "clean_stop_and_start": true,
+  "startup_done": true,
+  "plugin_ready": "enabled=false, managers=1, point=unset",
+  "lan_status_ping": "passed",
+  "playit_status_ping": "passed",
+  "final_service_state": "active/running",
+  "manager": "01Komori",
+  "real_client_death_respawn_test": "Not performed. No player was killed or moved for testing."
+}

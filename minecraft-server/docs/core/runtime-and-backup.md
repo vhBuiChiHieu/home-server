@@ -19,6 +19,8 @@ IP hiện do DHCP cấp; cần đặt DHCP reservation trên router sau này. N�
 
 Đồng hồ Overworld được đặt hệ số `0.6`, chu kỳ đủ ngày và đêm khoảng 33 phút 20 giây. Thiết lập nằm trong dữ liệu world, được sao lưu cùng world; xem [đặc tả chu kỳ ngày và đêm](day-night-cycle.md).
 
+Plugin [SharedSpawn](shared-spawn.md) có thể ép điểm hồi sinh chung sau khi chết; chỉ 01Komori được quản lý trong game. Ban đầu tắt/chưa đặt điểm. Allowlist, vị trí và trạng thái nằm trong YAML atomic tại runtime/plugins/SharedSpawn/config.yml, được backup cùng runtime; không sửa điểm giường/neo cá nhân và không thay flow start/backup.
+
 Truy cập ngoài LAN dùng agent Playit.gg riêng trên cùng Ubuntu, không thay đổi flow khởi động hoặc backup Minecraft; xem [đặc tả truy cập Internet](public-access.md). Secret của agent nằm ngoài phạm vi backup Minecraft.
 
 ## Backup

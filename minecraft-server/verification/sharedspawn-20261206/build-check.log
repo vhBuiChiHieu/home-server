@@ -1,0 +1,60 @@
+PASS initial file roundtrip
+PASS cannot enable without point
+PASS OP outsider denied set
+PASS OP outsider denied on
+PASS OP outsider denied off
+PASS OP outsider denied status
+PASS command block denied
+PASS outsider no completions
+PASS manager completions
+PASS console cannot invent point
+PASS obstructed set rejected
+PASS missing floor set rejected
+PASS outside border set rejected
+PASS ungenerated chunk rejected
+Dec 06, 2026 7:07:43 PM vn.vhbchieu.sharedspawn.SharedSpawnController persist
+INFO: State saved by check-sender: enabled=false, point=Point[worldId=093386b5-7415-4a35-b56f-3f7597a03a30, worldName=world, x=10.5, y=64.0, z=-2.5, yaw=45.0, pitch=12.0]
+PASS set centers block including negative z
+PASS set does not enable
+Dec 06, 2026 7:07:43 PM vn.vhbchieu.sharedspawn.SharedSpawnController persist
+INFO: State saved by check-sender: enabled=true, point=Point[worldId=093386b5-7415-4a35-b56f-3f7597a03a30, worldName=world, x=10.5, y=64.0, z=-2.5, yaw=45.0, pitch=12.0]
+PASS manager can enable
+PASS override death bed for non-manager
+PASS override death anchor for non-manager
+PASS keep END_PORTAL
+PASS keep PLUGIN
+Dec 06, 2026 7:07:43 PM vn.vhbchieu.sharedspawn.SharedSpawnController onRespawn
+WARNING: Shared spawn unavailable or obstructed; keeping normal respawn. Repair point or /sharedspawn off.
+PASS missing world fallback
+PASS obstructed fallback
+PASS missing floor fallback
+PASS restart retains enabled and point
+Dec 06, 2026 7:07:43 PM vn.vhbchieu.sharedspawn.SharedSpawnController persist
+INFO: State saved by check-sender: enabled=false, point=Point[worldId=093386b5-7415-4a35-b56f-3f7597a03a30, worldName=world, x=10.5, y=64.0, z=-2.5, yaw=45.0, pitch=12.0]
+PASS console off retains point
+PASS off restores vanilla bed
+PASS off persists restart
+PASS OP cannot re-enable
+Dec 06, 2026 7:07:43 PM vn.vhbchieu.sharedspawn.SharedSpawnController persist
+SEVERE: Could not save shared spawn; state unchanged
+java.nio.file.FileSystemException: /tmp/sharedspawn-check-15872198397548698746/.sharedspawn-4263323407207875689.tmp -> /tmp/sharedspawn-check-15872198397548698746/directory-instead-of-config: Is a directory
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:100)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixFileSystem.move(UnixFileSystem.java:823)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.move(UnixFileSystemProvider.java:289)
+	at java.base/java.nio.file.Files.move(Files.java:1319)
+	at vn.vhbchieu.sharedspawn.StateStore.save(StateStore.java:83)
+	at vn.vhbchieu.sharedspawn.SharedSpawnController.persist(SharedSpawnController.java:97)
+	at vn.vhbchieu.sharedspawn.SharedSpawnController.onCommand(SharedSpawnController.java:76)
+	at vn.vhbchieu.sharedspawn.SharedSpawnCheck.command(SharedSpawnCheck.java:159)
+	at vn.vhbchieu.sharedspawn.SharedSpawnCheck.run(SharedSpawnCheck.java:133)
+	at vn.vhbchieu.sharedspawn.SharedSpawnCheck.main(SharedSpawnCheck.java:28)
+
+PASS save failure surfaced
+PASS save failure keeps memory off
+PASS bad UUID fails closed
+PASS on without point fails closed
+PASS malformed YAML rejected
+PASS no personal spawn setters invoked
+SHAREDSPAWN_OK 35 behavioral assertions; personal spawn writes=0
+88093ff11485b7faa9992e7f8ba1ffea0c29216367d67b674efc460212d660e8  build/SharedSpawn-1.0.0.jar
