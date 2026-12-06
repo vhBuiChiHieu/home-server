@@ -46,6 +46,12 @@ Chạy `manage.ps1` trong thư mục này, ví dụ:
 
 Console chỉ dành quản trị, không công khai. Để cấp quyền operator khi thật sự cần: `op TenNhanVat`; chưa có OP nào được cấp tự động. Khi bật whitelist, thêm đủ bạn bè trước.
 
+## Cập nhật qua Git
+
+Sau khi sửa, commit và push `main`, chạy `.\deploy.ps1 check` rồi `.\deploy.ps1 deploy`; xem commit đang phục vụ bằng `.\deploy.ps1 status`. Trên Ubuntu dùng `bash scripts/update.sh check|deploy|status` từ `/home/vhbchieu/home-server/minecraft-server`.
+
+Luồng triển khai tự backup, đối chiếu pin và kiểm tra Minecraft; chỉ restart khi cần và không có người chơi. Thay phiên bản/plugin/cấu hình runtime cần migration riêng. Xem [hướng dẫn triển khai](docs/core/git-deployment.md).
+
 ## Backup mỗi 3 giờ
 
 - Đích HDD: `/mnt/data/minecraft-server/backups`.

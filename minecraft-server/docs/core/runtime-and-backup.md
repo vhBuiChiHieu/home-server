@@ -9,6 +9,8 @@
 
 ## Khởi động và truy cập
 
+Cập nhật mã quản lý qua [luồng Git](git-deployment.md): checkout owner tách production, snapshot theo commit, backup trước áp dụng, khóa với backup khi thay source, rollback mã khi lỗi. Không chạy bootstrap `deploy.sh` cho cập nhật thường ngày; không tự thay runtime/world.
+
 Paper 26.3 build 273 STABLE; Java 25 đã có trên host. Manifest pin SHA-256 và kích thước jar. Source chính thức: https://fill.papermc.io/v3/projects/paper/versions/26.3/builds .
 
 User owner chấp nhận EULA https://www.minecraft.net/en-us/eula ngày 2026-12-04. Server mở TCP `192.168.1.245:25565`, tối đa 6 người, Survival/Normal. Tài khoản Minecraft hợp lệ bắt buộc; whitelist đã bật ngày 2026-12-04, hiện có `Littlecuong`, `01Komori`. Dùng console `whitelist add <tên>` rồi `whitelist list` để thêm và kiểm tra; `whitelist on` áp dụng ngay và lưu `white-list=true`, không cần restart. Không cấu hình chuyển tiếp cổng router, RCON hoặc management port.
