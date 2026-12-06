@@ -1,0 +1,18 @@
+{
+  "seed": -4438388445267313709,
+  "archives": [
+    {
+      "filename": "vhbchieu-20261206T122448.098300Z.tar.gz",
+      "sha256": "5259211bffe317fff98fdb6f644bbb9a2a3140aafef6d1779a66494bdb60342b"
+    },
+    {
+      "filename": "vhbchieu-20261206T130111.486147Z.tar.gz",
+      "bytes": 64531093,
+      "sha256": "18ed22531c485f06b59b25d7087ffe424733adf357b7d991f44712de37c66df1",
+      "full_archive_read_verified": true,
+      "autosave_restored": true
+    }
+  ],
+  "directory": "/mnt/data/minecraft-server/backups",
+  "retention_days": 7
+}

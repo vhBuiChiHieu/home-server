@@ -41,3 +41,5 @@ Backup tạm ngưng ghi world khi chụp dữ liệu, người chơi vẫn có t
 Xem README. Luôn xác minh checksum, dừng service, giữ nguyên runtime hiện tại bằng cách đổi tên để rollback rồi mới giải nén/copy bản chọn. Không giải nén đè world đang chạy. Khởi động bằng đúng jar/Java của bản backup, không hạ phiên bản world.
 
 Chạy restore drill trong thư mục tách biệt, `server-ip=127.0.0.1`, cổng 25566, heap tối đa 2 GiB, không whitelist thay đổi bản chính. Đợi log Done/status rồi dừng sạch; không thay đổi production khi drill.
+
+Định danh và quy tắc quản lý world đang phục vụ nằm trong [đặc tả world hiện hành](current-world.md). Reset để bắt đầu ván khác chỉ làm khi owner yêu cầu; backup offline trước khi thao tác, reset điểm SharedSpawn và áp dụng lại hệ số đồng hồ.

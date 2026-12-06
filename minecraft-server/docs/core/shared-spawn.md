@@ -31,7 +31,7 @@ Build trên Ubuntu với JDK 25 và đúng dependency đã có trong runtime: `b
 
 Backup trước thay đổi, thông báo người đang chơi, dừng sạch service rồi cài JAR root:root 0644 vào runtime/plugins. Thư mục dữ liệu/config do vhbmc ghi. Backup offline sau cài, rồi bật lại. Không `/reload` hoặc hot-load. Kiểm tra `Enabling SharedSpawn`, `Ready`, `Done`, console `sharedspawn status`, LAN và tunnel.
 
-`verification/sharedspawn-20261206/` giữ kết quả build, kiểm thử hành vi với API Paper triển khai và kiểm tra service/backup. Các kiểm thử gồm tài khoản được phép và OP bị từ chối, command block bị từ chối, override cả bed/anchor, không can thiệp End, trạng thái qua restart, điểm bị chắn/mất nền/mất world, lỗi ghi file và cấu hình hỏng. Đây là test qua API/proxy và smoke test server; không thay thế thử chết/hồi sinh bằng client thật. Không giết người chơi để kiểm thử.
+`verification/sharedspawn-20261206/` giữ kết quả build và kiểm thử hành vi với API Paper triển khai. Các kiểm thử gồm tài khoản được phép và OP bị từ chối, command block bị từ chối, override cả bed/anchor, không can thiệp End, trạng thái qua restart, điểm bị chắn/mất nền/mất world, lỗi ghi file và cấu hình hỏng. Bằng chứng runtime hiện hành nằm tại `verification/current-world/`. Đây là test qua API/proxy và smoke test server; không thay thế thử chết/hồi sinh bằng client thật. Không giết người chơi để kiểm thử.
 
 Hoàn tác: dừng service, chuyển `SharedSpawn-1.0.0.jar` ra ngoài plugins, giữ config/dữ liệu để có thể cài lại, bật server. Điểm hồi sinh cá nhân không cần khôi phục vì plugin không sửa chúng.
 

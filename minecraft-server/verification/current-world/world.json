@@ -1,0 +1,298 @@
+{
+  "dimensions": {
+    "overworld": {
+      "world_gen_settings.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "generate_structures": 1,
+          "dimensions": {
+            "minecraft:the_nether": {
+              "type": "minecraft:the_nether",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:nether"
+                },
+                "settings": "minecraft:nether"
+              }
+            },
+            "minecraft:overworld": {
+              "type": "minecraft:overworld",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:overworld"
+                },
+                "settings": "minecraft:overworld"
+              }
+            },
+            "minecraft:the_end": {
+              "type": "minecraft:the_end",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:the_end"
+                },
+                "settings": "minecraft:end"
+              }
+            }
+          },
+          "seed": -4438388445267313709,
+          "bonus_chest": 0
+        }
+      },
+      "world_border.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "center_x": 0.0,
+          "lerp_time": 0,
+          "warning_blocks": 5,
+          "lerp_target": 59999968.0,
+          "warning_time": 300,
+          "damage_per_block": 0.2,
+          "size": 59999968.0,
+          "safe_zone": 5.0,
+          "center_z": 0.0
+        }
+      },
+      "world_clocks.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "minecraft:overworld": {
+            "rate": 0.6000000238418579,
+            "total_ticks": 29039,
+            "partial_tick": 0.6011301279067993
+          },
+          "minecraft:the_end": {
+            "total_ticks": 48000
+          }
+        }
+      },
+      "region_files": 6
+    },
+    "the_nether": {
+      "world_gen_settings.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "generate_structures": 1,
+          "dimensions": {
+            "minecraft:the_nether": {
+              "type": "minecraft:the_nether",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:nether"
+                },
+                "settings": "minecraft:nether"
+              }
+            },
+            "minecraft:overworld": {
+              "type": "minecraft:overworld",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:overworld"
+                },
+                "settings": "minecraft:overworld"
+              }
+            },
+            "minecraft:the_end": {
+              "type": "minecraft:the_end",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:the_end"
+                },
+                "settings": "minecraft:end"
+              }
+            }
+          },
+          "seed": -4438388445267313709,
+          "bonus_chest": 0
+        }
+      },
+      "world_border.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "center_x": 0.0,
+          "lerp_time": 0,
+          "warning_blocks": 5,
+          "lerp_target": 59999968.0,
+          "warning_time": 300,
+          "damage_per_block": 0.2,
+          "size": 59999968.0,
+          "safe_zone": 5.0,
+          "center_z": 0.0
+        }
+      },
+      "world_clocks.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "minecraft:overworld": {
+            "total_ticks": 48000
+          },
+          "minecraft:the_end": {
+            "total_ticks": 48000
+          }
+        }
+      },
+      "region_files": 4
+    },
+    "the_end": {
+      "world_gen_settings.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "generate_structures": 1,
+          "dimensions": {
+            "minecraft:the_nether": {
+              "type": "minecraft:the_nether",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:nether"
+                },
+                "settings": "minecraft:nether"
+              }
+            },
+            "minecraft:overworld": {
+              "type": "minecraft:overworld",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:multi_noise",
+                  "preset": "minecraft:overworld"
+                },
+                "settings": "minecraft:overworld"
+              }
+            },
+            "minecraft:the_end": {
+              "type": "minecraft:the_end",
+              "generator": {
+                "type": "minecraft:noise",
+                "biome_source": {
+                  "type": "minecraft:the_end"
+                },
+                "settings": "minecraft:end"
+              }
+            }
+          },
+          "seed": -4438388445267313709,
+          "bonus_chest": 0
+        }
+      },
+      "world_border.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "center_x": 0.0,
+          "lerp_time": 0,
+          "warning_blocks": 5,
+          "lerp_target": 59999968.0,
+          "warning_time": 300,
+          "damage_per_block": 0.2,
+          "size": 59999968.0,
+          "safe_zone": 5.0,
+          "center_z": 0.0
+        }
+      },
+      "world_clocks.dat": {
+        "DataVersion": 5023,
+        "data": {
+          "minecraft:overworld": {
+            "total_ticks": 48000
+          },
+          "minecraft:the_end": {
+            "total_ticks": 48000
+          }
+        }
+      },
+      "region_files": 4
+    }
+  },
+  "players": {
+    "data": 1,
+    "advancements": 1,
+    "stats": 1
+  },
+  "preserved_sha256": {
+    "whitelist.json": "5ac6d97a941c929b5bf96ec47d8beec464eb4c4f341d4f78583c8d23fe23f63a",
+    "ops.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "banned-players.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "banned-ips.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "permissions.yml": "505d6dcff4fced28d573b1e20431edc215d1f7f7398516e440f7f60e2301693f",
+    "plugins/GSit/config.yml": "966f711c78a5ed63ee9d487b97c6cfd7ac6ec7df9a6506638f2b797c3df576bd",
+    "plugins/chestsort-plus/config.yml": "5cdcb98431c625c76b22ec023128fa4771118d1349f32c39a03c7799bb1f5766",
+    "paper.jar": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+    "plugins/GSit-3.8.0.jar": "ac6c759cf9601769e471579f9f6515e558d259e85d0068f22f99164f4ddae00f",
+    "plugins/SharedSpawn-1.0.0.jar": "88093ff11485b7faa9992e7f8ba1ffea0c29216367d67b674efc460212d660e8",
+    "plugins/chestsort-plus-0.7.0.jar": "ce6af7bfac30f9d014146c63fbebe64fb21af49fd91ae64928e8117072cd39a0",
+    "plugins/just-a-ping-public-1.0-Paper-26.3.jar": "f805908703320f82afe23604991814a13398691d91b581955c8a6c4124eccf83"
+  },
+  "whitelist": [
+    {
+      "uuid": "683251d0-0dd1-498d-a434-02cc557861a2",
+      "name": "01Komori"
+    },
+    {
+      "uuid": "df9bc467-4211-44c5-a97b-69c6cb46a21d",
+      "name": "Littlecuong"
+    }
+  ],
+  "level_metadata": {
+    "Data": {
+      "difficulty_settings": {
+        "locked": 0,
+        "difficulty": "normal",
+        "hardcore": 0
+      },
+      "Bukkit.Version": "Paper/26.3-273-f9a9898 (MC: 26.3)/26.3.build.273-stable",
+      "spawn": {
+        "pos": [
+          -112,
+          71,
+          -144
+        ],
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "dimension": "minecraft:overworld"
+      },
+      "WasModded": 1,
+      "allowCommands": 0,
+      "LastPlayed": 1796562219907,
+      "initialized": 1,
+      "version": 19133,
+      "ServerBrands": [
+        "Paper"
+      ],
+      "GameType": 0,
+      "DataPacks": {
+        "Enabled": [
+          "vanilla",
+          "paper"
+        ],
+        "Disabled": [
+          "minecart_improvements",
+          "redstone_experiments",
+          "trade_rebalance"
+        ]
+      },
+      "DataVersion": 5023,
+      "paperSpawnDimension": "minecraft:overworld",
+      "LevelName": "world",
+      "Time": 48000,
+      "version_history": [
+        5023
+      ],
+      "Version": {
+        "Name": "26.3",
+        "Series": "main",
+        "Snapshot": 0,
+        "Id": 5023
+      }
+    }
+  }
+}

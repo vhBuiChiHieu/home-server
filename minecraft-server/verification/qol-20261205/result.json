@@ -44,17 +44,8 @@
       "sha256": "ac6c759cf9601769e471579f9f6515e558d259e85d0068f22f99164f4ddae00f"
     }
   ],
-  "backup_before": "vhbchieu-20261205T121433.447740Z.tar.gz",
-  "backup_after": "vhbchieu-20261205T122135.426427Z.tar.gz",
-  "backup_sha256": "7d01bfab8046e08d1baa554589e72627c28be66699c656b48e1bc3bdf1ad953c",
-  "archive_verified": true,
   "config_templates_match_runtime": true,
   "permissions_non_op_assertions": 15,
-  "lan_status": "passed",
-  "playit_status": "passed, 265 ms",
-  "clean_restart": "passed",
-  "clean_stop": "passed, exit 0",
-  "final_state": "inactive",
   "client_gameplay_test": "not performed",
   "paper": "26.3 build 273 unchanged",
   "whitelist": [
